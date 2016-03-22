@@ -7,6 +7,7 @@ Ruby風の言語の仕様の書き掛け
 BNF
 
 ```
+式
 e ::= i                         整数
     | b                         真偽値
     | x                         変数
@@ -18,7 +19,14 @@ e ::= i                         整数
     | lambda {| x | e}          関数
     | def x e end e             変数定義と新しいスコープ
 
-v ::= i | b | lambda{C | x | e }
+値
+v ::= i                         整数
+    | b                         真偽値
+    | lambda{C | x | e }        クロージャ
+
+環境
+C ::= C,x:v                     xの値がv
+    | []                        空の環境
 ```
 
 評価規則
@@ -55,7 +63,7 @@ lookup(C, x:v)
 C ⊢ x ⇓ v
 
 ------------------------------------------ (E-Fun)
-C ⊢ lambda{|x| e} ⇓ C ⊢ lambda{|x| e}
+C ⊢ lambda{|x| e} ⇓ lambda{C ⊢ |x| e}
 
 C ⊢ e1 ⇓ C2 ⊢ λ x -> e0   C ⊢ e2 ⇓ v2
 C2,x:v2 ⊢ e0 ⇓ v
