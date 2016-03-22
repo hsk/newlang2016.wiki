@@ -8,7 +8,7 @@ BNF
 ```
 e ::= i                         整数
     | x                         変数
-    | if e then e else e        条件分岐
+    | if (e) e else e           条件分岐
     | e + e                     足し算
     | e - e                     引き算
     | e <= e                    比較
