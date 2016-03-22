@@ -9,13 +9,13 @@ BNF
 e ::= i                         整数
     | b                         真偽値
     | x                         変数
-    | if e then e else e        条件分岐
+    | if (e) e else e           条件分岐
     | e + e                     足し算
     | e - e                     引き算
     | e <= e                    比較
     | e e                       関数適用
-    | λ x -> e                  関数
-    | let rec x = e in e        変数定義と新しいスコープ
+    | {x -> e}                  関数
+    | val x = e in e        変数定義と新しいスコープ
 ```
 
 評価規則
