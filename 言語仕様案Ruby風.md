@@ -17,6 +17,8 @@ e ::= i                         整数
     | e e                       関数適用
     | lambda {| x | e}          関数
     | def x e end e             変数定義と新しいスコープ
+
+v ::= i | b | lambda{C | x | e }
 ```
 
 評価規則
