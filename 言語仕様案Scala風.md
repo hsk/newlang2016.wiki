@@ -1,4 +1,4 @@
-newlang2016 言語仕様
+newlang2016 言語仕様案
 
 Lexer
 
