@@ -63,7 +63,7 @@ lookup(C, x:v)
 C ⊢ x ⇓ v
 
 ------------------------------------------ (E-Fun)
-C ⊢ lambda{|x| e} ⇓ lambda{C ⊢ |x| e}
+C ⊢ lambda{|x| e} ⇓ lambda{C |x| e}
 
 C ⊢ e1 ⇓ C2 ⊢ λ x -> e0   C ⊢ e2 ⇓ v2
 C2,x:v2 ⊢ e0 ⇓ v
