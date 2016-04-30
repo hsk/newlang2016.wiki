@@ -10,7 +10,45 @@ OCamlでパーサを作る。
 
 ## 構文
 
+### 型
+
+    t ::=
+        | i32 32ビット整数
+        | t (t)* 関数
+
 基本的にLLVMのシンタックスのサブセットとして作成する。
+カリー化された関数は関数ポインタを返す関数として実装する。
+
+### 関数
+
+    define i32 @main() {
+      ret i32 0
+    }
+
+## 関数定義
+
+    define i32 @main() {
+      %1 = call i32 @a()
+      ret i32 %1
+    }
+
+    define i32 @a() {
+      ret i32 2
+    }
+
+## オペレータ
+
+    r ::= %id レジスタ
+    op ::= n  整数
+         | r レジスタ
+
+## インストラクション
+
+    %r = add t op, op
+    %r = sub t op, op
+    %r = mul t op, op
+    %r = div t op, op
+　　　　ret t op
 
 ## VMの機能
 
@@ -25,3 +63,7 @@ mallocしたデータはリファレンス。リファレンスは中味を書�
 ## GC
 
 boehm-gcを使ってGCをする。
+
+## 参考文献
+
+http://www.nimblemachines.com/zinc-abstract-machine/
