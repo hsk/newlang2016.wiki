@@ -30,16 +30,14 @@ OCamlでパーサを作る。
 
     %r = add t op, op
     %r = sub t op, op
+    %r = call t op()
+    ; %r = bitcast t op to t
     %r = icmp sle t op, op
-    ret t op
-    r = call t op()
-    %r = bitcast t op to t
-    %cond = icmp sle i32 %a, %b
-    br i1 %cond, label %IfEqual, label %IfUnequal
-    IfEqual:
-      ret i32 1
-    IfUnequal:
-      ret i32 0
+    br i1 op, label id1, label id2
+    id1:
+      ret t op
+    id2:
+      ret t op
 
 ### 関数
 
