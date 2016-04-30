@@ -10,7 +10,7 @@ OCamlでパーサを作る。
 
 ## 構文
 
-### 型
+#### 型
 
     t ::=
         | i32 32ビット整数
@@ -19,44 +19,39 @@ OCamlでパーサを作る。
 基本的にLLVMのシンタックスのサブセットとして作成する。
 カリー化された関数は関数ポインタを返す関数として実装する。
 
-## オペレータ
+### レジスタ
 
     r ::= %id ラベル名
         | %r レジスタ名
+
+### オペレータ
+
     op ::= n 整数
          | r ローカル参照
          | @g グローバル名
-    ops ::= op | op ops
 
-## インストラクション
+### インストラクション
 
-    %r = add t op, op
-    %r = sub t op, op
-    %r = call t op()
-    ; %r = bitcast t op to t
-    %r = icmp sle t op, op
-    br i1 op, label id1, label id2
-    id1:
-      ret t op
-    id2:
-      ret t op
+    i ::=
+      | %r = add t op, op
+      | %r = sub t op, op
+      | %r = call t op()
+      ; %r = bitcast t op to t
+      | %r = icmp sle t op, op
+      | br i1 op, label %id1, label %id2 id1: is id2: is
 
-### 関数
+### インストラクションリスト
 
-    define t @g() {
-      ops
-    }
+    is ::= i | i is
 
-## 関数定義
+### グローバル
 
-    define i32 @main() {
-      %1 = call i32 @a()
-      ret i32 %1
-    }
+    g ::= define t @g() { is }
 
-    define i32 @a() {
-      ret i32 2
-    }
+### グローバルリスト
+
+    gs ::= g | g gs
+
 ## VMの機能
 
 変数は書き換え不可。
