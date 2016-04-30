@@ -34,10 +34,8 @@ OCamlでパーサを作る。
     ret t op
     r = call t op()
     %r = bitcast t op to t
-    br label %Test          ; 無条件分岐
-    Test:
-      %cond = icmp sle i32 %a, %b
-      br i1 %cond, label %IfEqual, label %IfUnequal
+    %cond = icmp sle i32 %a, %b
+    br i1 %cond, label %IfEqual, label %IfUnequal
     IfEqual:
       ret i32 1
     IfUnequal:
