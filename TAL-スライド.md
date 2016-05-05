@@ -8,12 +8,9 @@ TAL-0 Abstract Machine
 | register file    | R ::= {r1 = v1, ..., rk = vk} |
 | instr. sequences | I ::= jump v \| ι; I |
 | registers        | r ::= r1 \| r2 \| . . . \| rk |
-
-integers n
-labels l
-operands
-v ::= r | n | l
-
-instructions ι ::= rd := v (move)
-| rd := rs + v (add,addi)
-| ifeq r jump v (beq)
+| integers         | n |
+| labels           | l |
+| operands         | v ::= r \| n \| l |
+| instructions     | ι ::= rd := v (move) |
+|                  |     \| rd := rs + v (add,addi) |
+|                  |     \| ifeq r jump v (beq) |
