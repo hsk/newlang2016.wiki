@@ -12,9 +12,9 @@ TAL-0 Abstract Machine
 | integers         | n | | | |
 | labels           | l | | | |
 | operands         | v | ::=| r \| n \| l | |
-| instructions     | ι | ::=| rd := v (move) | |
-|                  |   | \| | rd := rs + v (add,addi) | |
-|                  |   | \| | ifeq r jump v (beq) | |
+| instructions     | ι | ::=| rd := v       | (move) |
+|                  |   | \| | rd := rs + v  | (add,addi) |
+|                  |   | \| | ifeq r jump v | (beq)  |
 
 
 <table border="0">
