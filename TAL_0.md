@@ -31,7 +31,7 @@ M=({
     jump loop,
   done =
     jump r4 // return
-},{r4=prod},{jump r4})
+},{r0=prod,r4=r4},{jump r0})
 ```
 
 ## 評価規則 (Small-Step)
