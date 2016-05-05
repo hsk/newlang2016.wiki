@@ -15,3 +15,10 @@ TAL-0 Abstract Machine
 | instructions     | ι | ::=| rd := v (move) | |
 |                  |   | \| | rd := rs + v (add,addi) | |
 |                  |   | \| | ifeq r jump v (beq) | |
+
+
+<table>
+  <tr><td>aa<td>bb<td>cc
+  <tr><td>aa<td>bb<td>cc
+  <tr><td>aa<td>bb<td>cc
+</table>
