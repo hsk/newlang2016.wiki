@@ -2,22 +2,21 @@ http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.176.5128&rep=rep1&type=
 
 TAL-0 Abstract Machine
 
-| | | | | |
 | ---              | --- | ---: | --- | --- |
-| machines         | M | ::= | (H, R, I)               | |
-| heaps            | H | ::= | {l1 = I1, ..., ln = In} | |
-| register file    | R | ::= | {r1 = v1, ..., rk = vk} | |
-| instr. sequences | I | ::= | jump v \| ι; I | |
-| registers        | r | ::= | r1 \| r2 \| . . . \| rk | |
-| integers         | n | | | |
-| labels           | l | | | |
-| operands         | v | ::=| r \| n \| l | |
-| instructions     | ι | ::=| rd := v       | (move) |
-|                  |   | \| | rd := rs + v  | (add,addi) |
-|                  |   | \| | ifeq r jump v | (beq)  |
+| machines         | M | ::= | (H, R, I)               | マシン |
+| heaps            | H | ::= | {l1 = I1, ..., ln = In} | ヒープ |
+| register file    | R | ::= | {r1 = v1, ..., rk = vk} | レェジスタファイル |
+| instr. sequences | I | ::= | jump v \| ι; I | インストラクションシーケンス |
+| registers        | r | ::= | r1 \| r2 \| . . . \| rk | レジスタ |
+| integers         | n | | | 整数 |
+| labels           | l | | | ラベル |
+| operands         | v | ::=| r \| n \| l | オペランド |
+| instructions     | ι | ::=| rd := v       | (move) インストラクション (ムーブ) |
+|                  |   | \| | rd := rs + v  | (add,addi) (足し算)|
+|                  |   | \| | ifeq r jump v | (beq)  (ブランチ) |
 
 
-<table border="0">
+<table>
   <tr><td>aa<td>bb<td>cc
   <tr><td>aa<td>bb<td>cc
   <tr><td>aa<td>bb<td>cc
