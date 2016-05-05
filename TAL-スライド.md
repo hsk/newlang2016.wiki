@@ -16,3 +16,40 @@ instructions     ι ::=                         インストラクション
                      | rd := rs + v  (add,addi)足し算
                      | ifeq r jump v (beq)     ブランチ
 ```
+
+プログラム例
+
+```
+M=({
+  prod =
+    r3 := 0; // res := 0
+    jump loop,
+  loop =
+    if r1 jump done; // if a = 0 goto done
+    r3 := r2 + r3; // res := res + b
+    r1 := r1 + -1; // a := a - 1
+    jump loop,
+  done = jump r4 // return
+},{r4=prod},{jump r4})
+```
+
+```
+H(Rˆ(v)) = I
+---------------------------
+(H, R, jump v) −-> (H, R, I)
+
+--------------------------------------------
+(H, R, rd := v; I) −-> (H, R[rd = Rˆ(v)], I)
+
+R(rs) = n1   Rˆ(v) = n2
+---------------------------------------------------
+(H, R, rd := rs + v; I) −-> (H, R[rd = n1 + n2], I)
+
+R(r) = 0   H(Rˆ(v)) = I'
+---------------------------------------
+(H, R, ifeq r jump v; I) −-> (H, R, I')
+
+R(r) = n   n != 0
+---------------------------------------
+(H, R, ifeq r jump v; I) −-> (H, R, I)
+```
