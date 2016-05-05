@@ -2,8 +2,9 @@ http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.176.5128&rep=rep1&type=
 
 TAL-0 Abstract Machine
 
-| machines         | M | ::= (H, R, I) |
+| | | |
 | ---              | --- | --- |
+| machines         | M | ::= (H, R, I) |
 | heaps            | H | ::= {l1 = I1, ..., ln = In} |
 | register file    | R | ::= {r1 = v1, ..., rk = vk} |
 | instr. sequences | I | ::= jump v \| ι; I |
