@@ -17,7 +17,7 @@ TAL-0 Abstract Machine
 |                  |   | \| | ifeq r jump v (beq) | |
 
 
-<table>
+<table border="0">
   <tr><td>aa<td>bb<td>cc
   <tr><td>aa<td>bb<td>cc
   <tr><td>aa<td>bb<td>cc
