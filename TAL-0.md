@@ -1,5 +1,7 @@
 TAL-0 Abstract Machine
 
+## 構文 BNF
+
 ```
 machines         M ::= (H, R, I)               マシン
 heaps            H ::= {l1 = I1, ..., ln = In} ヒープ
@@ -15,7 +17,7 @@ instructions     ι ::=                         インストラクション
                      | ifeq r jump v (beq)     ブランチ
 ```
 
-プログラム例
+## プログラム例
 
 ```
 M=({
@@ -31,6 +33,8 @@ M=({
     jump r4 // return
 },{r4=prod},{jump r4})
 ```
+
+## 評価規則 (Small-Step)
 
 ```
 H(Rˆ(v)) = I
