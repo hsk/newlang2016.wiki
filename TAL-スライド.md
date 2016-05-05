@@ -1,5 +1,3 @@
-http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.176.5128&rep=rep1&type=pdf
-
 TAL-0 Abstract Machine
 
 ```
@@ -29,27 +27,32 @@ M=({
     r3 := r2 + r3; // res := res + b
     r1 := r1 + -1; // a := a - 1
     jump loop,
-  done = jump r4 // return
+  done =
+    jump r4 // return
 },{r4=prod},{jump r4})
 ```
 
 ```
 H(Rˆ(v)) = I
----------------------------
+---------------------------- (E-Jump)
 (H, R, jump v) −-> (H, R, I)
 
---------------------------------------------
+-------------------------------------------- (E-Move)
 (H, R, rd := v; I) −-> (H, R[rd = Rˆ(v)], I)
 
 R(rs) = n1   Rˆ(v) = n2
----------------------------------------------------
+--------------------------------------------------- (E-Add)
 (H, R, rd := rs + v; I) −-> (H, R[rd = n1 + n2], I)
 
 R(r) = 0   H(Rˆ(v)) = I'
----------------------------------------
+--------------------------------------- (E-IfTrue)
 (H, R, ifeq r jump v; I) −-> (H, R, I')
 
 R(r) = n   n != 0
----------------------------------------
+--------------------------------------- (E-IfFalse)
 (H, R, ifeq r jump v; I) −-> (H, R, I)
 ```
+
+## 参考文献
+
+[1] http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.176.5128&rep=rep1&type=pdf
