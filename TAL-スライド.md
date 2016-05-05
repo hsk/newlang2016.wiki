@@ -5,7 +5,7 @@ TAL-0 Abstract Machine
 ```
 machines         M ::= (H, R, I)               マシン
 heaps            H ::= {l1 = I1, ..., ln = In} ヒープ
-register file    R ::= {r1 = v1, ..., rk = vk} レェジスタファイル
+register file    R ::= {r1 = v1, ..., rk = vk} レジスタファイル
 instr. sequences I ::= jump v | ι; I           インストラクションシーケンス
 registers        r ::= r1 | r2 | ... | rk      レジスタ
 integers         n                             整数
