@@ -19,4 +19,7 @@ types τ ::=           型
 Ψ;Γ |- v : τ{τ'/α}
 ```
 
-<ruby>漢字<rt>(かんじ)</rt></ruby>
+<ruby>An alternative approach<rt>違うアプローチ</rt></ruby> is to try to apply type-safety directly to machine code.
+That eliminates the need for a trusted compiler.
+Operationally, the machine code can efficidently support a wide variety of languages.
+The challenge is constructing a type system that is language-neutral.
