@@ -19,4 +19,4 @@ types τ ::=           型
 Ψ;Γ |- v : τ{τ'/α}
 ```
 
-<ruby>漢字<rp>（</rp><rt>かんじ</rt><rp>）</rp></ruby>
+<ruby>漢字<rt>(かんじ)</rt></ruby>
